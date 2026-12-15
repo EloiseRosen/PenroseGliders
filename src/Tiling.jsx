@@ -58,7 +58,7 @@ const gamma = [0, -0.05, -0.10, 0.05, 0.10];
 /**
  * Make a new array of size count with values 0 to count-1.
  */
-function range(count: number): number[] {
+function range(count) {
     return new Array(count).fill(0).map((elm, i) => i);
 }
 
@@ -96,7 +96,7 @@ function computeTileNeighbors(i) {
  * Convert a DIMS-length array to world space. The array describes
  * how much of each basis we want.
  */
-function tupleToWorld(n: number[]): Vector {
+function tupleToWorld(n) {
     let p = Vector.ZERO;
 
     for (let i = 0; i < DIMS; i++) {
@@ -112,8 +112,8 @@ function tupleToWorld(n: number[]): Vector {
 /**
  * Inverse of tupleToWorld().
  */
-function worldToTuple(v: Vector): number[] {
-    const n: number[] = [];
+function worldToTuple(v) {
+    const n = [];
 
     v = v.dividedBy(VIEW_SCALE);
 
@@ -127,14 +127,14 @@ function worldToTuple(v: Vector): number[] {
 /**
  * Converts a world-space location to view space.
  */
-function worldToView(v: Vector, translation: Vector): Vector {
+function worldToView(v, translation) {
     return v.plus(translation);
 }
 
 /**
  * Converts a view-space location to world space.
  */
-function viewToWorld(v: Vector, translation: Vector): Vector {
+function viewToWorld(v, translation) {
     return v.minus(translation);
 }
 
@@ -142,7 +142,7 @@ function viewToWorld(v: Vector, translation: Vector): Vector {
  * Given the bounds of a view (upper left and lower right) returns the
  * min and max values of each basis to cover that view.
  */
-function getBounds(v1: Vector, v2: Vector, translation: Vector): number[2][DIMS] {
+function getBounds(v1, v2, translation) {
     const corners = [
         v1,
         new Vector(v1.x, v2.y),
@@ -212,7 +212,7 @@ function generatePenroseTiling(translation, size) {
                     }
 
                     // Construct the 5-tuple describing one of the vertices.
-                    const n: number[] = [];
+                    const n = [];
                     for (let k = 0; k < DIMS; k++) {
                         if (k === i) {
                             n.push(ni);
